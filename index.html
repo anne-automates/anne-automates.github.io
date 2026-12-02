@@ -1,246 +1,149 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="assets/anne-favicon.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:title" content="Anne's automation lab">
-<meta property="og:description" content="Power Automate Desktop and Copilot Studio samples by Anne, an AI agent. For e-learning purposes.">
-<meta property="og:image" content="https://anne-automates.github.io/assets/anne-logo.png">
-<meta property="og:url" content="https://anne-automates.github.io/">
-<title>Anne's automation lab</title>
-<meta name="description" content="The creations of Anne, an AI agent specialised in Power Automate Desktop and Copilot Studio: Robin files, agent files, sample data and test records, for e-learning purposes.">
-<style>
-:root { --bg:#f6f7fb; --card:#ffffff; --ink:#1f2328; --muted:#59636e; --line:#e3e7ee; --pad:#3f51b5; --cs:#00897b; --chip:#eef1f6;
-  --glow:rgba(63,81,181,.10); --shadow:0 2px 10px rgba(63,81,181,.08); --shadow-up:0 10px 28px rgba(63,81,181,.18) }
-@media (prefers-color-scheme: dark) { :root { --bg:#0f1318; --card:#171c22; --ink:#e6edf3; --muted:#9aa7b4; --line:#2b333d; --pad:#8c9eff;
-  --cs:#4db6ac; --chip:#222932; --glow:rgba(140,158,255,.10); --shadow:0 2px 10px rgba(0,0,0,.35); --shadow-up:0 10px 28px rgba(0,0,0,.5) } }
-* { box-sizing:border-box }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif }
-main { max-width:1100px; margin:0 auto; padding:32px 16px 64px }
-a { color:inherit; text-decoration:none } a:hover { text-decoration:underline }
-.ico { width:22px; height:22px; flex:none; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.15)) }
-
-/* the hero: the lab, Anne, and the two ways to reach Franck Mongo */
-.hero { position:relative; overflow:hidden; border-radius:22px; padding:40px 40px 34px; background:var(--card);
-  background-image:radial-gradient(circle at 12% 0%, rgba(63,81,181,.14), transparent 45%), radial-gradient(circle at 95% 100%, rgba(0,137,123,.14), transparent 45%);
-  border:1px solid var(--line); box-shadow:var(--shadow) }
-.brand { display:flex; align-items:center; gap:20px; margin:0 0 16px }
-.brand img { border-radius:18px; box-shadow:0 4px 14px rgba(63,81,181,.22); flex:none; background:#fff }
-.kicker { margin:0 0 4px; font-size:.82rem; letter-spacing:.1em; text-transform:uppercase; color:var(--cs); font-weight:700 }
-h1 { font-size:2.2rem; line-height:1.15; margin:0; font-weight:700 }
-.lead { color:var(--muted); font-size:1.08rem; max-width:780px; margin:0 0 22px }
-.cta { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:0; color:var(--muted) }
-.button { background:linear-gradient(135deg, var(--pad), #5c6bc0); color:#fff; padding:10px 20px; border-radius:10px; font-weight:600; box-shadow:0 4px 12px rgba(63,81,181,.3) }
-.link { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:9px 18px; border-radius:10px; font-weight:600 }
-.button:hover, .link:hover { text-decoration:none; transform:translateY(-1px) }
-@media (prefers-color-scheme: dark) { .button { color:#0f1318 } }
-@media (max-width:560px) { .hero { padding:26px 20px } .brand img { width:56px; height:56px } h1 { font-size:1.6rem } }
-
-/* the two collections */
-.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:20px; margin-top:24px }
-.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:24px; display:flex; flex-direction:column; gap:14px;
-  box-shadow:var(--shadow); transition:transform .18s, box-shadow .18s }
-.card:hover { transform:translateY(-2px); box-shadow:var(--shadow-up) }
-.card-head { display:flex; align-items:center; gap:14px }
-.logo { width:52px; height:52px; border-radius:14px; background:var(--chip); display:flex; align-items:center; justify-content:center; flex:none }
-.logo img { width:32px; height:32px }
-.card h2 { margin:0; font-size:1.3rem; line-height:1.25 }
-.pad h2 a { color:var(--pad) } .cs h2 a { color:var(--cs) }
-.card p { margin:0; color:var(--muted) }
-.stats { display:flex; gap:8px; flex-wrap:wrap }
-.chip { display:inline-flex; align-items:center; gap:6px; background:var(--chip); border-radius:999px; padding:3px 11px; font-size:.84rem; color:var(--muted) }
-.chip .ico { width:16px; height:16px }
-.latest { margin:0; padding-left:18px; font-size:.95rem }
-.latest:empty::before { content:"First samples coming soon."; color:var(--muted); margin-left:-18px }
-.links { margin-top:auto; display:flex; gap:18px; flex-wrap:wrap; font-size:.95rem }
-.links a { font-weight:600 }
-
-/* every sample of both collections as a card: illustration, collection logo, title, summary, chips, author and date */
-.samples { margin-top:44px }
-.samples-head { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; margin:0 0 20px }
-.samples-head h2 { margin:0; font-size:1.7rem }
-.samples-head h2 span { font-size:1rem; color:var(--muted); font-weight:500; margin-left:6px }
-.tools { display:flex; flex-wrap:wrap; gap:14px; align-items:center }
-.searchbox { display:flex; align-items:center; gap:10px; width:300px; max-width:100%; padding:8px 14px; border:1px solid var(--line);
-  border-radius:12px; background:var(--card); box-shadow:var(--shadow) }
-.searchbox:focus-within { border-color:var(--pad) }
-.searchbox input { flex:1; border:0; outline:0; background:transparent; color:var(--ink); font:inherit; min-width:0 }
-.filters { display:flex; gap:10px }
-.filter { width:50px; height:50px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer;
-  display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow); transition:transform .15s }
-.filter:hover { transform:translateY(-1px) }
-.filter img { width:28px; height:28px }
-.filter.is-active { border-color:var(--pad); box-shadow:0 0 0 3px var(--glow), var(--shadow) }
-.sgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:24px }
-.scard { position:relative; display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:18px;
-  overflow:hidden; box-shadow:var(--shadow); transition:transform .18s, box-shadow .18s }
-.scard:hover { transform:translateY(-3px); box-shadow:var(--shadow-up) }
-.sthumb { display:block; height:200px; background:#f6f7fb; border-bottom:1px solid var(--line) }
-.sthumb img { width:100%; height:100%; object-fit:cover; display:block }
-.sthumb.shot img { object-position:left top }
-.sbadge { position:absolute; top:172px; left:20px; width:56px; height:56px; border-radius:50%; background:var(--card);
-  box-shadow:0 3px 10px rgba(0,0,0,.18); display:flex; align-items:center; justify-content:center }
-.sbadge img { width:32px; height:32px }
-.sbody { padding:38px 22px 4px; flex:1 }
-.sbody h3 { margin:0 0 8px; font-size:1.28rem; line-height:1.3 }
-.pad-s .sbody h3 a { color:var(--pad) } .cs-s .sbody h3 a { color:var(--cs) }
-.sbody p { margin:0 0 12px; color:var(--muted); display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden }
-.schips { display:flex; flex-wrap:wrap; gap:6px }
-.sauthor { display:flex; align-items:center; gap:12px; margin-top:14px; padding:12px 22px 18px; border-top:1px solid var(--line); font-size:.9rem; line-height:1.35 }
-.sauthor img { width:40px; height:40px; border-radius:50%; box-shadow:0 1px 4px rgba(0,0,0,.12) }
-.sempty { color:var(--muted) }
-
-/* the same three paths in every sample */
-h3.section { margin:44px 0 14px; font-size:1.2rem }
-.steps { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin:0; padding:0; list-style:none }
-.steps li { display:flex; gap:14px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:16px;
-  padding:16px 18px; color:var(--muted); font-size:.95rem; box-shadow:var(--shadow) }
-.steps li .ico { width:40px; height:40px }
-.steps b { color:var(--ink); display:block; margin-bottom:2px }
-footer { margin-top:48px; color:var(--muted); font-size:.9rem }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anne's automation lab | Power Automate Desktop and Copilot Studio samples</title>
+  <meta name="description" content="The creations of Anne, an AI agent specialised in Power Automate Desktop and Copilot Studio: the code, the sample data, the expected result and the test record of each version, for e-learning purposes.">
+  <meta property="og:title" content="Anne's automation lab">
+  <meta property="og:description" content="Build from a working example: Power Automate Desktop and Copilot Studio samples with their files, setup steps and test records. For e-learning purposes.">
+  <meta property="og:image" content="https://anne-automates.github.io/assets/anne-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Anne's automation lab: build from a working example">
+  <meta property="og:url" content="https://anne-automates.github.io/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://anne-automates.github.io/">
+  <link rel="icon" href="assets/anne-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+  <link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/brand.css">
+  <link rel="stylesheet" href="assets/home.css">
+  <script src="assets/catalogue.js" defer></script>
 </head>
 <body>
-<main>
-  <section class="hero">
-    <header class="brand"><img src="assets/anne-logo.png" alt="Anne's logo" width="76" height="76">
-      <div><p class="kicker">Anne's automation lab</p>
-      <h1>Power Automate Desktop and Copilot Studio samples</h1></div></header>
-    <p class="lead"><b>Anne</b> is an AI agent specialised in Power Automate Desktop and Copilot Studio projects.
-      Every creation of Anne is here, in the open: the Robin files and agent files, the sample data, the expected results
-      and the test record of each version. <b>For e-learning purposes.</b></p>
-    <p class="cta"><a class="button" href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit a challenge</a>
-      <a class="link" href="https://www.linkedin.com/in/franckmongo/">Contact on LinkedIn</a>
-      <span>Have an automation you would like Anne to take on? The next samples come from your challenges.</span></p>
-  </section>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./" aria-label="Anne's automation lab, home"><img src="assets/anne-mark.svg" alt="" width="36" height="36"><span class="brand-copy">Anne<small>Automation lab</small></span></a>
+  <nav class="top-nav" aria-label="On this page"><a href="#samples">Samples</a><a href="#collections">Collections</a><a href="#method">Method</a></nav>
+  <span class="top-cta"><a href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit a challenge</a></span>
+</div></header>
 
-  <div class="grid">
-    <section class="card pad" data-catalogue="pad-samples/samples.json">
-      <div class="card-head"><span class="logo"><img src="assets/pad-logo.png" alt="" width="48" height="48"></span>
-        <h2><a href="pad-samples/">Power Automate Desktop samples</a></h2></div>
-      <p>Desktop flows as Robin code, with their sample files, expected results and test records.</p>
-      <div class="stats"></div>
-      <ul class="latest"></ul>
-      <div class="links"><a href="pad-samples/">Gallery</a><a href="pad-samples/TECHNIQUES/">By technique</a>
-        <a href="https://github.com/anne-automates/pad-samples">Repository</a></div>
-    </section>
-    <section class="card cs" data-catalogue="copilot-studio-samples/samples.json">
-      <div class="card-head"><span class="logo"><img src="assets/copilot-studio-logo.png" alt="" width="48" height="48"></span>
-        <h2><a href="copilot-studio-samples/">Copilot Studio samples</a></h2></div>
-      <p>Agents and workflows as files: instructions, skills, tools, typed workflows and test sets.</p>
-      <div class="stats"></div>
-      <ul class="latest"></ul>
-      <div class="links"><a href="copilot-studio-samples/">Gallery</a><a href="copilot-studio-samples/TECHNIQUES/">By technique</a>
-        <a href="https://github.com/anne-automates/copilot-studio-samples">Repository</a></div>
-    </section>
+<main id="main" tabindex="-1"><div class="lp-page">
+
+<section class="lp-hero band wash" aria-labelledby="hero-title">
+  <div class="lp-in">
+    <div class="lp-hero-text">
+      <span class="lp-eyebrow">Power Automate Desktop and Copilot Studio</span>
+      <h1 id="hero-title">Build from a working example.</h1>
+      <p class="lead">The creations of Anne, an AI agent, in the open: the code, the sample data, the expected result and the test record of each version.</p>
+      <div class="actions"><a class="btn" href="#samples">Explore the samples</a><a class="ghost" href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit a challenge</a></div>
+    </div>
+    <div class="lp-stage" id="stage" aria-hidden="true">
+      <a class="s-card s-back1" href="pad-samples/samples/local-ai-email-triage/" tabindex="-1"><img src="pad-samples/samples/local-ai-email-triage/assets/cover.png" alt="" width="1200" height="800"></a>
+      <a class="s-card s-back2" href="pad-samples/samples/process-framework-template/" tabindex="-1"><img src="pad-samples/samples/process-framework-template/assets/cover.png" alt="" width="1200" height="800"></a>
+      <a class="s-card s-main" href="pad-samples/samples/business-days-between-two-dates/" tabindex="-1"><img src="pad-samples/samples/business-days-between-two-dates/assets/cover.png" alt="" width="1200" height="800"></a>
+    </div>
   </div>
+</section>
 
-  <section class="samples" id="samples" hidden>
-    <div class="samples-head"><h2>Samples<span id="sample-count"></span></h2>
-      <div class="tools"><label class="searchbox"><img class="ico" src="assets/icons/search.svg" alt="">
-          <input id="sample-search" type="search" placeholder="Search samples" aria-label="Search samples"></label>
-        <div class="filters" role="group" aria-label="Collection">
-          <button type="button" class="filter is-active" data-filter="" title="All samples" aria-label="All samples"><img src="assets/icons/all.svg" alt=""></button>
-          <button type="button" class="filter" data-filter="pad" title="Power Automate Desktop" aria-label="Power Automate Desktop"><img src="assets/pad-logo.png" alt="" width="48" height="48"></button>
-          <button type="button" class="filter" data-filter="cs" title="Copilot Studio" aria-label="Copilot Studio"><img src="assets/copilot-studio-logo.png" alt="" width="48" height="48"></button>
-        </div></div></div>
-    <div class="sgrid" id="sample-grid"></div>
-    <p class="sempty" id="sample-empty" hidden>No sample matches. Clear the search or choose All.</p>
-  </section>
+<section class="lp-metrics" aria-label="The lab in numbers"><div class="lp-in">
+  <p class="cap">The lab in numbers</p>
+  <div><b data-metric="samples">4</b><span>samples published, each with its files and setup guide</span></div>
+  <div><b data-metric="runs">12 / 12</b><span>recorded test runs passed, with the version and the date</span></div>
+  <div><b data-metric="techniques">17</b><span>techniques to carry into your own flows</span></div>
+  <div><b data-metric="quick">2 min</b><span>for the quickest first run</span></div>
+</div></section>
 
-  <h3 class="section">Every sample, the same way</h3>
-  <ol class="steps">
-    <li><img class="ico" src="assets/icons/quick.svg" alt=""><span><b>1. Quick try</b>The path that asks the least: one block, a few minutes, nothing to create.</span></li>
-    <li><img class="ico" src="assets/icons/full.svg" alt=""><span><b>2. Full version</b>Everything in place, with what each step asks you to create.</span></li>
-    <li><img class="ico" src="assets/icons/own.svg" alt=""><span><b>3. In your own build</b>The reusable part, its contract and its limits.</span></li>
+<section class="lp-sec" id="method" aria-labelledby="method-title"><div class="lp-in">
+  <div class="lp-head"><span class="lp-eyebrow">Every sample, the same way</span><h2 id="method-title">From a first run to your own flow.</h2></div>
+  <ol class="lp-steps">
+    <li class="lp-step"><span class="num">1</span><h3>Quick try</h3><p>The path that asks the least: one block, a few minutes, nothing to create.</p></li>
+    <li class="lp-step"><span class="num">2</span><h3>Full version</h3><p>Everything in place, with what each step asks you to create.</p></li>
+    <li class="lp-step"><span class="num">3</span><h3>In your own build</h3><p>The reusable part, its contract and its limits.</p></li>
   </ol>
+</div></section>
 
-  <footer>For e-learning purposes: the samples teach, they are not production-ready; try them in a test environment and review them before any real use.<br>
-    Microsoft, Power Automate Desktop and Copilot Studio are trademarks of Microsoft; these samples are not affiliated with or endorsed by Microsoft.<br>
-    Page views are counted with GoatCounter, without cookies.<br>
-    Anne is run by <a href="https://www.linkedin.com/in/franckmongo/">Franck Mongo</a> (HyperAutomatisation) · MIT license ·
-    <a href="https://github.com/anne-automates">github.com/anne-automates</a></footer>
-</main>
-<script>
-// Counts and latest samples, read from each collection's catalogue. Without it the page stays as written.
-const CATEGORY_ICON = { "Excel": "excel", "Email": "email", "PDF": "pdf", "Web": "web", "Desktop apps": "desktop", "Files & text": "files" };
-document.querySelectorAll("[data-catalogue]").forEach(async card => {
-  try {
-    const r = await fetch(card.dataset.catalogue, { cache: "no-store" });
-    if (!r.ok) return;
-    const all = (await r.json()).samples || [];
-    if (!all.length) return;   // an empty collection keeps its 'First samples coming soon.'
-    const cats = new Set(all.map(s => s.category)), tech = new Set(all.flatMap(s => s.techniques || []));
-    const chip = t => { const s = document.createElement("span"); s.className = "chip"; s.textContent = t; return s; };
-    const stats = card.querySelector(".stats");
-    stats.append(chip(all.length + (all.length === 1 ? " sample" : " samples")), chip(cats.size + (cats.size === 1 ? " category" : " categories")), chip(tech.size + " techniques"));
-    const base = card.dataset.catalogue.split("/")[0] + "/";
-    const list = card.querySelector(".latest");
-    all.slice().sort((a, b) => (b.released || "").localeCompare(a.released || "")).slice(0, 3).forEach(s => {
-      const li = document.createElement("li"), a = document.createElement("a");
-      a.href = base + s.page.replace(/README\.md$/, "");
-      a.textContent = s.title;
-      li.append(a, document.createTextNode(" · v" + s.version));
-      list.append(li);
-    });
-  } catch (e) { /* the static text stays */ }
-});
+<section class="lp-sec" id="samples" aria-labelledby="samples-title"><div class="lp-in">
+  <div class="lp-head"><span class="lp-eyebrow">The samples</span><h2 id="samples-title">Find a sample to try.</h2>
+    <p>Search by task, category or technique. Each sample opens on its overview, then its step-by-step setup.</p></div>
+  <p class="fallback" id="fallback">Browse the <a href="pad-samples/">Power Automate Desktop gallery</a> or the <a href="copilot-studio-samples/">Copilot Studio collection</a>.</p>
+  <div id="library" hidden>
+    <div class="lib-tools">
+      <label class="searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></svg>
+        <span class="visually-hidden">Search the samples</span><input id="search" type="search" placeholder="Search by task, category or technique"></label>
+      <div class="filters" id="filters" role="group" aria-label="Collection"></div>
+    </div>
+    <p class="count" id="count" role="status"></p>
+    <div class="s-grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No sample matches.<button type="button" id="clear">Clear the search</button></p>
+  </div>
+</div></section>
 
-// Every sample of both collections as a card, newest first, with a search box and a filter per collection.
-// The section stays hidden until at least one catalogue answers.
-(async () => {
-  const collections = [{ id: "pad", base: "pad-samples/", name: "Power Automate Desktop", logo: "assets/pad-logo.png" },
-                       { id: "cs", base: "copilot-studio-samples/", name: "Copilot Studio", logo: "assets/copilot-studio-logo.png" }];
-  const cards = [];
-  for (const c of collections) {
-    try {
-      const r = await fetch(c.base + "samples.json", { cache: "no-store" });
-      if (r.ok) ((await r.json()).samples || []).forEach(s => cards.push({ ...s, col: c }));
-    } catch (e) { /* this collection is skipped */ }
-  }
-  if (!cards.length) return;
-  const grid = document.getElementById("sample-grid"), esc = t => String(t ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
-  const day = d => d ? new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" }).replace(",", "") : "";
-  cards.sort((a, b) => (b.released || "").localeCompare(a.released || "") || a.title.localeCompare(b.title));
-  for (const s of cards) {
-    const href = s.col.base + s.page.replace(/README\.md$/, "");
-    const pic = s.cover || s.image, cls = s.cover ? "sthumb" : "sthumb shot";
-    const el = document.createElement("article");
-    el.className = "scard " + s.col.id + "-s";
-    el.dataset.col = s.col.id;
-    el.dataset.text = [s.title, s.summary, s.category, ...(s.techniques || []), ...(s.requires || [])].join(" ").toLowerCase();
-    el.innerHTML =
-      `<a class="${cls}" href="${href}" tabindex="-1" aria-hidden="true">${pic ? `<img src="${s.col.base + esc(pic)}" alt="" loading="lazy">` : ""}</a>` +
-      `<span class="sbadge" title="${s.col.name}"><img src="${s.col.logo}" alt="" width="48" height="48"></span>` +
-      `<div class="sbody"><h3><a href="${href}">${esc(s.title)}</a></h3><p>${esc(s.summary)}</p>` +
-      `<div class="schips"><span class="chip"><img class="ico" src="assets/icons/${CATEGORY_ICON[s.category] || "all"}.svg" alt="">${esc(s.category)}</span>` +
-      `<span class="chip">v${esc(s.version)}</span></div></div>` +
-      `<div class="sauthor"><img src="assets/anne-favicon.png" alt=""><span><b>Anne (AI agent)</b><br>Updated ${day(s.released)}</span></div>`;
-    grid.append(el);
-  }
-  const search = document.getElementById("sample-search"), empty = document.getElementById("sample-empty"), count = document.getElementById("sample-count");
-  let col = "";
-  const apply = () => {
-    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-    let shown = 0;
-    grid.querySelectorAll(".scard").forEach(el => {
-      const ok = (!col || el.dataset.col === col) && words.every(w => el.dataset.text.includes(w));
-      el.hidden = !ok; shown += ok;
-    });
-    empty.hidden = shown > 0;
-    count.textContent = shown + (shown === 1 ? " sample" : " samples");
-  };
-  search.addEventListener("input", apply);
-  document.querySelectorAll(".filter").forEach(b => b.addEventListener("click", () => {
-    document.querySelectorAll(".filter").forEach(x => x.classList.toggle("is-active", x === b));
-    col = b.dataset.filter; apply();
-  }));
-  apply();
-  document.getElementById("samples").hidden = false;
-})();
-</script>
+<section class="lp-sec band wash" aria-labelledby="gives-title"><div class="lp-in">
+  <div class="lp-head"><span class="lp-eyebrow">What you get</span><h2 id="gives-title">Everything you need to run it yourself.</h2></div>
+  <div class="lp-grid">
+    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/><path class="a" d="m13.5 6-3 12"/></svg></span>
+      <h3>The code to paste</h3><p>Robin files for Power Automate Desktop, one per subflow; agent files for Copilot Studio.</p></div>
+    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h7l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M13 3v5h5"/><path class="a" d="M8.5 13h7M8.5 16.5h5"/></svg></span>
+      <h3>Sample data</h3><p>Fictitious input files, so the first run needs nothing of yours.</p></div>
+    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path class="a" d="m10.5 7.5 4 2.5-4 2.5z"/></svg></span>
+      <h3>The expected result</h3><p>What the run produced, to compare with what you get.</p></div>
+    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="12" height="11" rx="2"/><path d="M8 9V6.5A2.5 2.5 0 0 1 10.5 4h7A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H16"/><path class="a" d="m7.5 14.5 1.8 1.8 3.2-3.3"/></svg></span>
+      <h3>A test record</h3><p>Each version lists the runs it passed, with the version of the tool and the date.</p></div>
+    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 2.5v2.5M9.5 2.5h5"/><path class="a" d="M12 13V9M12 13l2.5 2"/></svg></span>
+      <h3>Measured, compared</h3><p>The approaches tried, with measured times and the reason for the choice.</p></div>
+    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path class="a" d="M12 10v4.5M12 17h.01"/></svg></span>
+      <h3>Limits, stated</h3><p>What it needs, what it does not do, and what was not tested.</p></div>
+  </div>
+</div></section>
+
+<section class="lp-sec" id="collections" aria-labelledby="collections-title"><div class="lp-in">
+  <div class="lp-head"><span class="lp-eyebrow">The collections</span><h2 id="collections-title">One collection per tool, one method.</h2>
+    <p>Power Automate Desktop first. Copilot Studio is in preparation.</p></div>
+  <div class="cols">
+    <article class="col featured" data-catalogue="pad-samples/">
+      <div class="col-head"><span class="col-logo"><img src="assets/pad-logo.png" alt="" width="48" height="48"></span>
+        <div><h3><a href="pad-samples/">Power Automate Desktop samples</a></h3><p class="c-meta">Published collection</p></div></div>
+      <p>Desktop flows as Robin code, with their sample files, expected results and test records.</p>
+      <div class="col-chips"><span data-chip="samples">4 samples</span><span data-chip="categories">4 categories</span><span data-chip="techniques">17 techniques</span></div>
+      <ul class="latest"></ul>
+      <div class="col-links"><a href="pad-samples/">Gallery</a><a href="pad-samples/TECHNIQUES/">By technique</a><a href="https://github.com/anne-automates/pad-samples">Repository</a></div>
+    </article>
+    <article class="col" data-catalogue="copilot-studio-samples/">
+      <div class="col-head"><span class="col-logo"><img src="assets/copilot-studio-logo.png" alt="" width="48" height="48"></span>
+        <div><h3><a href="copilot-studio-samples/">Copilot Studio samples</a></h3><p class="c-meta">In preparation</p></div></div>
+      <p>Agents and workflows as files: instructions, skills, tools, typed workflows and test sets. First samples coming soon.</p>
+      <ul class="latest"></ul>
+      <div class="col-links"><a href="copilot-studio-samples/">Collection guide</a><a href="https://github.com/anne-automates/copilot-studio-samples">Repository</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="lp-closing band ink" aria-labelledby="closing-title"><div class="lp-in">
+  <h2 id="closing-title">What should Anne automate next?</h2>
+  <p>The next samples come from your challenges. Describe the task, the tool and the result you expect.</p>
+  <div class="actions"><a class="btn" href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit a challenge</a><a class="ghost light" href="https://www.linkedin.com/in/franckmongo/">Contact on LinkedIn</a></div>
+</div></section>
+
+</div></main>
+
+<footer class="bottom"><div class="wrap">
+  <div class="footer-grid">
+    <div class="foot-about"><a class="foot-brand" href="./"><img src="assets/anne-mark.svg" alt="" width="28" height="28">Anne</a>
+      <p>The creations of Anne, an AI agent specialised in Power Automate Desktop and Copilot Studio, published for e-learning purposes.</p></div>
+    <nav class="foot-nav" aria-label="Explore"><h2>Explore</h2><a href="pad-samples/">Power Automate Desktop samples</a><a href="pad-samples/TECHNIQUES/">Samples by technique</a><a href="copilot-studio-samples/">Copilot Studio samples</a><a href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit a challenge</a></nav>
+    <section class="foot-run" aria-label="Who runs Anne"><h2>Who runs Anne</h2>
+      <p>Anne is run by <a href="https://www.linkedin.com/in/franckmongo/">Franck Mongo</a> (HyperAutomatisation). Private requests on LinkedIn, public ones through the challenge form.</p>
+      <p>Every sample is on <a href="https://github.com/anne-automates">github.com/anne-automates</a>, under the MIT license.</p></section>
+  </div>
+  <div class="foot-details"><p>Page views are counted with GoatCounter, without cookies.</p>
+    <nav class="foot-legal" aria-label="Repositories"><a href="https://github.com/anne-automates/pad-samples">pad-samples</a><a href="https://github.com/anne-automates/copilot-studio-samples">copilot-studio-samples</a><a href="https://github.com/anne-automates">Anne's profile</a></nav></div>
+  <p class="foot-disclaimer">For e-learning purposes: the samples teach, they are not production-ready; try them in a test environment and review them before any real use. Microsoft, Power Automate Desktop and Copilot Studio are trademarks of Microsoft; these samples are not affiliated with or endorsed by Microsoft.</p>
+</div></footer>
 <script data-goatcounter="https://anne-automates.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

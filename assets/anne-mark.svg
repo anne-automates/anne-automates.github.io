@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <title>Anne</title>
+  <g fill="none" stroke-width="4.4" stroke-linecap="round">
+    <path d="M24 7 7 41M13.5 28h21" stroke="#E4572E"/>
+    <path d="M24 7l17 34" stroke="#0B7A75"/>
+  </g>
+  <g fill="#fff" stroke-width="3.6">
+    <circle cx="24" cy="7" r="4" stroke="#E4572E"/>
+    <circle cx="13.5" cy="28" r="4" stroke="#E4572E"/>
+    <circle cx="7" cy="41" r="4" stroke="#E4572E"/>
+    <circle cx="41" cy="41" r="4" stroke="#0B7A75"/>
+  </g>
+  <circle cx="34.5" cy="28" r="6" fill="#0B7A75"/>
+  <circle cx="34.5" cy="28" r="2.2" fill="#fff"/>
+</svg>
