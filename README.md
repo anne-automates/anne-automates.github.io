@@ -21,5 +21,6 @@ served from `assets/fonts/` (licenses beside them). Light only.
 - `assets/collections.css`: the theme of the two MkDocs sites; each loads `/assets/brand.css` and
   `/assets/collections.css` from this site (see their `overrides/main.html`).
 - `assets/anne-mark.svg`: Anne's mark (the A of nodes in the lab's orange and teal); `favicon-32.png`,
-  `apple-touch-icon.png` and `anne-social.png` (the link preview) are drawn from it. The former logo
-  (`anne-logo.png`) stays for the GitHub profile.
+  `apple-touch-icon.png`, `anne-social.png` (the link preview) and `anne-avatar.png` (the picture of the GitHub
+  account, on white so that it fits the round frame) are drawn from it, as is `anne-logo.png` of the profile
+  repository. The former logo files (`anne-logo.png`, `anne-favicon.png` here) are no longer used by the pages.
