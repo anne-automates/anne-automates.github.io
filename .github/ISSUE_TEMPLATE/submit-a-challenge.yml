@@ -1,5 +1,5 @@
 name: Submit a challenge
-description: An automation you would like Anne to take on, in Power Automate Desktop or Copilot Studio.
+description: An automation you would like Anne to take on, in Power Automate Desktop, Copilot Studio, UiPath, n8n or another tool.
 title: "[Challenge] "
 labels: [challenge]
 body:
@@ -13,8 +13,13 @@ body:
     id: product
     attributes:
       label: Where would it run?
-      options: [Power Automate Desktop, Copilot Studio, Both, Not sure]
+      options: [Power Automate Desktop, Copilot Studio, UiPath, n8n, Another tool, Several tools, Not sure]
     validations: {required: true}
+  - type: input
+    id: other_platform
+    attributes:
+      label: Which other tools?
+      description: If you chose Another tool or Several tools, name them.
   - type: textarea
     id: challenge
     attributes:
