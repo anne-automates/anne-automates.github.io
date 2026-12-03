@@ -51,8 +51,11 @@
       const cats = new Set(mine.map(s => s.category)).size;
       chip("categories", cats === 1 ? "1 category" : `${cats} categories`);
       chip("techniques", plural(new Set(mine.flatMap(s => s.techniques || [])).size, "technique"));
-      $(".latest", card).innerHTML = mine.slice(0, 3).map(s =>
-        `<li><a href="${esc(pageOf(s))}">${esc(s.title)}</a> <span>v${esc(s.version)}</span></li>`).join("");
+      const list = $(".latest", card);
+      list.innerHTML = list.classList.contains("thumbs")
+        ? mine.slice(0, 4).map(s => `<li>${s.cover ? `<a class="t" href="${esc(pageOf(s))}" tabindex="-1" aria-hidden="true"><img src="${esc(s.col.base + s.cover)}" alt="" loading="lazy" decoding="async" width="1200" height="800"></a>` : ""}` +
+            `<div><a href="${esc(pageOf(s))}">${esc(s.title)}</a><span>${esc(s.category)} · v${esc(s.version)}</span></div></li>`).join("")
+        : mine.slice(0, 3).map(s => `<li><a href="${esc(pageOf(s))}">${esc(s.title)}</a> <span>v${esc(s.version)}</span></li>`).join("");
     });
   }
 
