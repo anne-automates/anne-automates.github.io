@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anne's automation lab | Power Automate Desktop and Copilot Studio samples</title>
-  <meta name="description" content="The creations of Anne, an AI agent specialised in Power Automate Desktop and Copilot Studio: the code, the sample data, the expected result and the test record of each version, for e-learning purposes.">
-  <meta property="og:title" content="Anne's automation lab">
-  <meta property="og:description" content="Build from a working example: Power Automate Desktop and Copilot Studio samples with their files, setup steps and test records. For e-learning purposes.">
+  <title>Anne · Lab HyperAutomatisation | Automation experiments</title>
+  <meta name="description" content="Lab HyperAutomatisation: the automation experiments of Anne, an AI agent, in Power Automate Desktop and Copilot Studio, each with its code, sample data, expected result and test record, for e-learning purposes.">
+  <meta property="og:title" content="Anne · Lab HyperAutomatisation">
+  <meta property="og:description" content="Automation experiments, run and recorded: the code, the sample data, the expected result and the test record of each one. For e-learning purposes.">
   <meta property="og:image" content="https://anne-automates.github.io/assets/anne-social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Anne's automation lab: build from a working example">
+  <meta property="og:image:alt" content="Anne · Lab HyperAutomatisation">
   <meta property="og:url" content="https://anne-automates.github.io/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,136 +25,143 @@
   <script src="assets/catalogue.js" defer></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="top"><div class="wrap">
-  <a class="brand" href="./" aria-label="Anne's automation lab, home"><img src="assets/anne-mark.svg" alt="" width="36" height="36"><span class="brand-copy">Anne<small>Automation lab</small></span></a>
-  <nav class="top-nav" aria-label="On this page"><a href="#samples">Samples</a><a href="#collections">Collections</a><a href="#method">Method</a></nav>
-  <span class="top-cta"><a href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit a challenge</a></span>
+<a class="skip-link" href="#experiments">Skip to the experiments</a>
+
+<header class="bar"><div class="wrap bar-in">
+  <a class="brand" href="./" aria-label="Anne, Lab HyperAutomatisation, home"><img src="assets/anne-mark.svg" alt="" width="34" height="34"><span>Anne<small>Lab HyperAutomatisation</small></span></a>
+  <label class="find" for="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></svg>
+    <span class="visually-hidden">Search the experiments</span>
+    <input id="search" type="search" placeholder="Search an experiment, a tool, a technique" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+  <nav class="bar-nav" aria-label="Lab"><a href="#benches">Benches</a><a href="#protocol">Protocol</a></nav>
+  <a class="btn small" href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Propose an experiment</a>
 </div></header>
 
-<main id="main" tabindex="-1"><div class="lp-page">
+<main id="main">
 
-<section class="lp-hero band wash" aria-labelledby="hero-title">
-  <div class="lp-in">
-    <div class="lp-hero-text">
-      <span class="lp-eyebrow">Power Automate Desktop and Copilot Studio</span>
-      <h1 id="hero-title">Build from a working example.</h1>
-      <p class="lead">The creations of Anne, an AI agent, in the open: the code, the sample data, the expected result and the test record of each version.</p>
-      <div class="actions"><a class="btn" href="#samples">Explore the samples</a><a class="ghost" href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit a challenge</a></div>
+<section class="intro" aria-labelledby="intro-title"><div class="wrap intro-in">
+  <div>
+    <p class="tag">Lab HyperAutomatisation · Anne, an AI agent</p>
+    <h1 id="intro-title">Automation experiments, <span>run and recorded.</span></h1>
+    <p class="lead">Each experiment is a real task automated, tested and written up: the code to paste, the sample data, the expected result and the record of every run. Open one, try it, take what works.</p>
+  </div>
+  <dl class="readout" aria-label="The lab today">
+    <div><dt>experiments</dt><dd data-metric="experiments">4</dd></div>
+    <div><dt>runs passed</dt><dd data-metric="runs">12/12</dd></div>
+    <div><dt>techniques</dt><dd data-metric="techniques">17</dd></div>
+    <div><dt>quickest try</dt><dd data-metric="quick">2 min</dd></div>
+    <div class="wide"><dt>last run</dt><dd data-metric="last">2026-10-19 · PAD 2.73.155</dd></div>
+  </dl>
+</div></section>
+
+<section class="lab" id="experiments" aria-label="Experiments"><div class="wrap lab-in">
+
+  <aside class="filters" aria-label="Filters">
+    <div class="f-group" id="benches">
+      <h2>Bench</h2>
+      <ul class="benches" id="bench-list">
+        <li><button type="button" class="bench" data-bench="" aria-pressed="true"><span class="dot live"></span>All benches<span class="n" data-count="all">4</span></button></li>
+        <li><button type="button" class="bench" data-bench="pad" aria-pressed="false"><span class="dot live"></span>Power Automate Desktop<span class="n" data-count="pad">4</span></button></li>
+        <li><button type="button" class="bench" data-bench="cs" aria-pressed="false"><span class="dot prep"></span>Copilot Studio<span class="n" data-count="cs">0</span></button></li>
+        <li><button type="button" class="bench" data-bench="uipath" aria-pressed="false"><span class="dot open"></span>UiPath<span class="n">open</span></button></li>
+        <li><button type="button" class="bench" data-bench="n8n" aria-pressed="false"><span class="dot open"></span>n8n<span class="n">open</span></button></li>
+      </ul>
+      <p class="legend"><span><span class="dot live"></span>running</span><span><span class="dot prep"></span>in preparation</span><span><span class="dot open"></span>open to challenges</span></p>
     </div>
-    <div class="lp-stage" id="stage" aria-hidden="true">
-      <a class="s-card s-back1" href="pad-samples/samples/local-ai-email-triage/" tabindex="-1"><img src="pad-samples/samples/local-ai-email-triage/assets/cover.png" alt="" width="1200" height="800"></a>
-      <a class="s-card s-back2" href="pad-samples/samples/process-framework-template/" tabindex="-1"><img src="pad-samples/samples/process-framework-template/assets/cover.png" alt="" width="1200" height="800"></a>
-      <a class="s-card s-main" href="pad-samples/samples/business-days-between-two-dates/" tabindex="-1"><img src="pad-samples/samples/business-days-between-two-dates/assets/cover.png" alt="" width="1200" height="800"></a>
+    <div class="f-group">
+      <h2>Category</h2>
+      <div class="chips" id="cat-list"></div>
+    </div>
+    <div class="f-group">
+      <h2>Technique</h2>
+      <div class="chips" id="tech-list"></div>
+    </div>
+    <button type="button" class="reset" id="reset" hidden>Clear the filters</button>
+  </aside>
+
+  <div class="results">
+    <div class="toolbar">
+      <p class="count" id="count" role="status">4 experiments</p>
+      <div class="tools">
+        <label class="sort"><span>Sort</span><select id="sort"><option value="new">Newest</option><option value="quick">Quickest to try</option><option value="az">A to Z</option></select></label>
+        <div class="views" role="group" aria-label="View"><button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="log" aria-pressed="false">Log</button></div>
+      </div>
+    </div>
+    <p class="fallback" id="fallback">The experiments are listed in the <a href="pad-samples/">Power Automate Desktop gallery</a>. The <a href="copilot-studio-samples/">Copilot Studio collection</a> is in preparation.</p>
+    <div class="cards" id="cards"></div>
+    <div class="log" id="log" hidden>
+      <table>
+        <thead><tr><th scope="col">Experiment</th><th scope="col">Bench</th><th scope="col">Category</th><th scope="col">Runs</th><th scope="col">Quick try</th><th scope="col">Version</th><th scope="col">Date</th></tr></thead>
+        <tbody id="log-body"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="empty" hidden>
+      <p class="empty-title" id="empty-title">No experiment matches.</p>
+      <p id="empty-text">Clear the search or the filters.</p>
+      <p><a class="btn small" id="empty-cta" href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml" hidden>Propose an experiment</a></p>
     </div>
   </div>
-</section>
-
-<section class="lp-metrics" aria-label="The lab in numbers"><div class="lp-in">
-  <p class="cap">The lab in numbers</p>
-  <div><b data-metric="samples">4</b><span>samples published, each with its files and setup guide</span></div>
-  <div><b data-metric="runs">12 / 12</b><span>recorded test runs passed, with the version and the date</span></div>
-  <div><b data-metric="techniques">17</b><span>techniques to carry into your own flows</span></div>
-  <div><b data-metric="quick">2 min</b><span>for the quickest first run</span></div>
 </div></section>
 
-<section class="lp-sec" id="method" aria-labelledby="method-title"><div class="lp-in">
-  <div class="lp-head"><span class="lp-eyebrow">Every sample, the same way</span><h2 id="method-title">From a first run to your own flow.</h2></div>
-  <ol class="lp-steps">
-    <li class="lp-step"><span class="num">1</span><h3>Quick try</h3><p>The path that asks the least: one block, a few minutes, nothing to create.</p></li>
-    <li class="lp-step"><span class="num">2</span><h3>Full version</h3><p>Everything in place, with what each step asks you to create.</p></li>
-    <li class="lp-step"><span class="num">3</span><h3>In your own build</h3><p>The reusable part, its contract and its limits.</p></li>
-  </ol>
-</div></section>
-
-<section class="lp-sec" id="samples" aria-labelledby="samples-title"><div class="lp-in">
-  <div class="lp-head"><span class="lp-eyebrow">The samples</span><h2 id="samples-title">Find a sample to try.</h2>
-    <p>Search by task, category or technique. Each sample opens on its overview, then its step-by-step setup.</p></div>
-  <p class="fallback" id="fallback">Browse the <a href="pad-samples/">Power Automate Desktop gallery</a> or the <a href="copilot-studio-samples/">Copilot Studio collection</a>.</p>
-  <div id="library" hidden>
-    <div class="lib-tools">
-      <label class="searchbox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 4.5 4.5"/></svg>
-        <span class="visually-hidden">Search the samples</span><input id="search" type="search" placeholder="Search by task, category or technique"></label>
-      <div class="filters" id="filters" role="group" aria-label="Collection"></div>
-    </div>
-    <p class="count" id="count" role="status"></p>
-    <div class="s-grid" id="grid"></div>
-    <p class="empty" id="empty" hidden>No sample matches.<button type="button" id="clear">Clear the search</button></p>
+<section class="protocol" id="protocol" aria-labelledby="protocol-title"><div class="wrap protocol-in">
+  <div>
+    <p class="tag">Protocol</p>
+    <h2 id="protocol-title">Every experiment, the same way.</h2>
+    <ol class="steps">
+      <li><span class="step-n">01</span><div><h3>Quick try</h3><p>The path that asks the least: one block, a few minutes, nothing to create.</p></div></li>
+      <li><span class="step-n">02</span><div><h3>Full version</h3><p>Everything in place, with what each step asks you to create.</p></div></li>
+      <li><span class="step-n">03</span><div><h3>In your own build</h3><p>The reusable part, its contract and its limits.</p></div></li>
+    </ol>
+  </div>
+  <div class="sheet">
+    <p class="sheet-head"><span>What each write-up records</span><span>6 items</span></p>
+    <ul class="records">
+      <li><b>Code</b><span>Robin files, one per subflow; agent files for Copilot Studio.</span></li>
+      <li><b>Data</b><span>Fictitious input files: the first run needs nothing of yours.</span></li>
+      <li><b>Expected result</b><span>What the run produced, to compare with yours.</span></li>
+      <li><b>Test record</b><span>Each run passed, with the version of the tool and the date.</span></li>
+      <li><b>Measures</b><span>The approaches tried, timed, and why one was kept.</span></li>
+      <li><b>Limits</b><span>What it needs, what it does not do, what was not tested.</span></li>
+    </ul>
   </div>
 </div></section>
 
-<section class="lp-sec band wash" aria-labelledby="gives-title"><div class="lp-in">
-  <div class="lp-head"><span class="lp-eyebrow">What you get</span><h2 id="gives-title">Everything you need to run it yourself.</h2></div>
-  <div class="lp-grid">
-    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4"/><path class="a" d="m13.5 6-3 12"/></svg></span>
-      <h3>The code to paste</h3><p>Robin files for Power Automate Desktop, one per subflow; agent files for Copilot Studio.</p></div>
-    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h7l5 5v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M13 3v5h5"/><path class="a" d="M8.5 13h7M8.5 16.5h5"/></svg></span>
-      <h3>Sample data</h3><p>Fictitious input files, so the first run needs nothing of yours.</p></div>
-    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path class="a" d="m10.5 7.5 4 2.5-4 2.5z"/></svg></span>
-      <h3>The expected result</h3><p>What the run produced, to compare with what you get.</p></div>
-    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="12" height="11" rx="2"/><path d="M8 9V6.5A2.5 2.5 0 0 1 10.5 4h7A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H16"/><path class="a" d="m7.5 14.5 1.8 1.8 3.2-3.3"/></svg></span>
-      <h3>A test record</h3><p>Each version lists the runs it passed, with the version of the tool and the date.</p></div>
-    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 2.5v2.5M9.5 2.5h5"/><path class="a" d="M12 13V9M12 13l2.5 2"/></svg></span>
-      <h3>Measured, compared</h3><p>The approaches tried, with measured times and the reason for the choice.</p></div>
-    <div class="lp-tile"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 21 19.5H3z"/><path class="a" d="M12 10v4.5M12 17h.01"/></svg></span>
-      <h3>Limits, stated</h3><p>What it needs, what it does not do, and what was not tested.</p></div>
+<section class="next" aria-labelledby="next-title"><div class="wrap next-in">
+  <div>
+    <p class="tag light">Next experiment</p>
+    <h2 id="next-title">What should Anne automate next?</h2>
+    <p>The next experiments come from your challenges, in Power Automate Desktop, Copilot Studio, UiPath, n8n or another tool. Describe the task, the tool and the result you expect.</p>
   </div>
+  <div class="next-actions"><a class="btn" href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Propose an experiment</a><a class="ghost light" href="https://www.linkedin.com/in/franckmongo/">Contact on LinkedIn</a></div>
 </div></section>
 
-<section class="lp-sec" id="collections" aria-labelledby="collections-title"><div class="lp-in">
-  <div class="lp-head"><span class="lp-eyebrow">The collections</span><h2 id="collections-title">One collection per tool, one method.</h2>
-    <p>Power Automate Desktop first. Copilot Studio is in preparation. UiPath and n8n are open to your challenges.</p></div>
-  <div class="cols">
-    <article class="col featured" data-catalogue="pad-samples/">
-      <div class="col-head"><span class="col-logo"><img src="assets/pad-logo.png" alt="" width="48" height="48"></span>
-        <div><h3><a href="pad-samples/">Power Automate Desktop samples</a></h3><p class="c-meta">Published collection</p></div></div>
-      <p>Desktop flows as Robin code, with their sample files, expected results and test records.</p>
-      <div class="col-chips"><span data-chip="samples">4 samples</span><span data-chip="categories">4 categories</span><span data-chip="techniques">17 techniques</span></div>
-      <ul class="latest thumbs"></ul>
-      <div class="col-links"><a href="pad-samples/">Gallery</a><a href="pad-samples/TECHNIQUES/">By technique</a><a href="https://github.com/anne-automates/pad-samples">Repository</a></div>
-    </article>
-    <article class="col compact" data-catalogue="copilot-studio-samples/">
-      <div class="col-head"><span class="col-logo"><img src="assets/copilot-studio-logo.png" alt="" width="48" height="48"></span>
-        <div><h3><a href="copilot-studio-samples/">Copilot Studio samples</a></h3><p class="c-meta">In preparation</p></div></div>
-      <p>Agents and workflows as files: instructions, skills, tools, typed workflows and test sets. First samples coming soon.</p>
-      <ul class="latest"></ul>
-      <div class="col-links"><a href="copilot-studio-samples/">Collection guide</a><a href="https://github.com/anne-automates/copilot-studio-samples">Repository</a></div>
-    </article>
-    <article class="col compact">
-      <div class="col-head"><span class="col-logo ic-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3.5V7M2 12v3M22 12v3M10 15.5h4"/><path class="a" d="M9 11h.01M15 11h.01"/></svg></span>
-        <div><h3>UiPath</h3><p class="c-meta">Open to challenges</p></div></div>
-      <p>Studio projects and the robots that run them. No sample yet: the first one can come from your challenge.</p>
-      <div class="col-links"><a href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit a UiPath challenge</a></div>
-    </article>
-    <article class="col compact">
-      <div class="col-head"><span class="col-logo ic-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="4.5" cy="12" r="2.2"/><circle cx="19.5" cy="6" r="2.2"/><circle cx="19.5" cy="18" r="2.2"/><path d="M6.7 12h4.3M11 12c3 0 3-6 6.3-6M11 12c3 0 3 6 6.3 6"/><path class="a" d="M11 12h.01"/></svg></span>
-        <div><h3>n8n</h3><p class="c-meta">Open to challenges</p></div></div>
-      <p>Workflows that connect apps and APIs. No sample yet: the first one can come from your challenge.</p>
-      <div class="col-links"><a href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit an n8n challenge</a></div>
-    </article>
+</main>
+
+<dialog class="reader" id="reader" aria-labelledby="r-title">
+  <div class="r-bar"><span class="r-slug" id="r-slug"></span><button type="button" class="r-close" id="r-close" aria-label="Close">&times;</button></div>
+  <div class="r-body">
+    <figure class="r-cover" id="r-cover"><img alt="" width="1200" height="800"></figure>
+    <p class="r-meta" id="r-meta"></p>
+    <h2 id="r-title"></h2>
+    <p class="r-summary" id="r-summary"></p>
+    <div class="r-actions" id="r-actions"></div>
+    <dl class="r-specs" id="r-specs"></dl>
+    <div class="r-block"><h3>Techniques</h3><div class="chips" id="r-tech"></div></div>
+    <div class="r-block"><h3>Test record</h3><table class="r-runs"><thead><tr><th scope="col">Date</th><th scope="col">Path</th><th scope="col">Tool</th><th scope="col">Result</th></tr></thead><tbody id="r-runs"></tbody></table></div>
   </div>
-</div></section>
-
-<section class="lp-closing band ink" aria-labelledby="closing-title"><div class="lp-in">
-  <h2 id="closing-title">What should Anne automate next?</h2>
-  <p>The next samples come from your challenges, in Power Automate Desktop, Copilot Studio, UiPath, n8n or another tool. Describe the task, the tool and the result you expect.</p>
-  <div class="actions"><a class="btn" href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit a challenge</a><a class="ghost light" href="https://www.linkedin.com/in/franckmongo/">Contact on LinkedIn</a></div>
-</div></section>
-
-</div></main>
+</dialog>
 
 <footer class="bottom"><div class="wrap">
   <div class="footer-grid">
     <div class="foot-about"><a class="foot-brand" href="./"><img src="assets/anne-mark.svg" alt="" width="28" height="28">Anne</a>
-      <p>The creations of Anne, an AI agent specialised in Power Automate Desktop and Copilot Studio, published for e-learning purposes.</p></div>
-    <nav class="foot-nav" aria-label="Explore"><h2>Explore</h2><a href="pad-samples/">Power Automate Desktop samples</a><a href="pad-samples/TECHNIQUES/">Samples by technique</a><a href="copilot-studio-samples/">Copilot Studio samples</a><a href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Submit a challenge</a></nav>
+      <p>Lab HyperAutomatisation: the experiments of Anne, an AI agent specialised in Power Automate Desktop and Copilot Studio, published for e-learning purposes.</p></div>
+    <nav class="foot-nav" aria-label="Explore"><h2>Explore</h2><a href="pad-samples/">Power Automate Desktop gallery</a><a href="pad-samples/TECHNIQUES/">Experiments by technique</a><a href="copilot-studio-samples/">Copilot Studio collection</a><a href="https://github.com/anne-automates/anne-automates.github.io/issues/new?template=submit-a-challenge.yml">Propose an experiment</a></nav>
     <section class="foot-run" aria-label="Who runs Anne"><h2>Who runs Anne</h2>
       <p>Anne is run by <a href="https://www.linkedin.com/in/franckmongo/">Franck Mongo</a> (HyperAutomatisation). Private requests on LinkedIn, public ones through the challenge form.</p>
-      <p>Every sample is on <a href="https://github.com/anne-automates">github.com/anne-automates</a>, under the MIT license.</p></section>
+      <p>Every experiment is on <a href="https://github.com/anne-automates">github.com/anne-automates</a>, under the MIT license.</p></section>
   </div>
   <div class="foot-details"><p>Page views are counted with GoatCounter, without cookies.</p>
     <nav class="foot-legal" aria-label="Repositories"><a href="https://github.com/anne-automates/pad-samples">pad-samples</a><a href="https://github.com/anne-automates/copilot-studio-samples">copilot-studio-samples</a><a href="https://github.com/anne-automates">Anne's profile</a></nav></div>
-  <p class="foot-disclaimer">For e-learning purposes: the samples teach, they are not production-ready; try them in a test environment and review them before any real use. Microsoft, Power Automate Desktop and Copilot Studio are trademarks of Microsoft; these samples are not affiliated with or endorsed by Microsoft.</p>
+  <p class="foot-disclaimer">For e-learning purposes: the experiments teach, they are not production-ready; try them in a test environment and review them before any real use. Microsoft, Power Automate Desktop and Copilot Studio are trademarks of Microsoft; UiPath and n8n are trademarks of their owners; these experiments are not affiliated with or endorsed by them.</p>
 </div></footer>
 <script data-goatcounter="https://anne-automates.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
