@@ -75,15 +75,15 @@ body { -webkit-font-smoothing: antialiased; }
 .md-typeset img { border-radius: 8px; }
 .md-typeset figcaption { color: var(--muted); font-size: .65rem; }
 
-/* callouts on the wash, opened by one coloured edge: teal for notes, orange for tips, amber for warnings */
-.md-typeset .admonition { border: 0; border-left: 4px solid var(--field); border-radius: 8px; background: var(--wash); box-shadow: none;
+/* callouts: a tinted card, no coloured edge (the user, 2026-12-04: no side stripes); the icon carries the colour:
+   teal for notes, orange for tips, amber for warnings */
+.md-typeset .admonition { border: 0 !important; border-radius: 10px; background: var(--wash); box-shadow: none;
   font-size: .75rem; color: var(--ink); }
-.md-typeset .admonition:is(.note, .important, .info, .abstract, .question, .example, .quote) { border-left-color: var(--field); }
 .md-typeset .admonition-title { background: transparent !important; font-weight: 600; color: var(--ink); }
 .md-typeset .admonition-title::before { background-color: var(--field) !important; }
-.md-typeset .admonition:is(.tip, .hint, .success) { border-left-color: var(--mark); }
+.md-typeset .admonition:is(.tip, .hint, .success) { background: #fcefe9; }
 .md-typeset .admonition:is(.tip, .hint, .success) > .admonition-title::before { background-color: var(--mark) !important; }
-.md-typeset .admonition:is(.warning, .caution, .attention, .danger) { border-left-color: #e7c65a; background: #fff6d6; }
+.md-typeset .admonition:is(.warning, .caution, .attention, .danger) { background: #fff6d6; }
 .md-typeset .admonition:is(.warning, .caution, .attention, .danger) > .admonition-title::before { background-color: #a5790a !important; }
 
 /* collapsible blocks (the code of each subflow): a quiet frame */
